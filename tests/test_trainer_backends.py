@@ -133,7 +133,9 @@ def test_legacy_msp_backend_neutralizes_states_outside_limits(unsafe_state):
     assert channels[:4] == (1500, 1500, 1000, 1500)
 
 
-def test_transmitter_profile_rejects_missing_physical_enable_declaration(tmp_path):
+def test_transmitter_profile_rejects_missing_physical_enable_declaration(
+    tmp_path,
+):
     profile = Path("config/transmitters/tx16s_pd.yaml")
     unsafe = tmp_path / "unsafe_tx.yaml"
     unsafe.write_text(

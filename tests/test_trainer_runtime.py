@@ -82,10 +82,14 @@ def test_control_frame_samples_time_after_receiving_heartbeat():
     source.on_lateral("/pd/lat", 0.08)
     source.on_yaw("/pd/yaw", -0.04)
     source.on_consent("/pd/consent", 1)
-    mapper = MappingController(Path("config/mapping.yaml"), uniform=lambda *_: 0.0)
+    mapper = MappingController(
+        Path("config/mapping.yaml"), uniform=lambda *_: 0.0
+    )
     serial_port = FakeSerial((b"HB,1\n", b""))
     backend = runtime.TrainerBackend(serial_port, clock=lambda: now[0])
-    envelope = SafetyEnvelope.from_path(Path("config/aircraft/ez_pilot_pro.yaml"))
+    envelope = SafetyEnvelope.from_path(
+        Path("config/aircraft/ez_pilot_pro.yaml")
+    )
 
     class Reporter:
         def report(self, state):
